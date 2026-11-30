@@ -2,6 +2,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 function closeMenu(returnFocus = false) {
   navigation.classList.remove('open');
+  document.querySelector('.fipec-menu').open = false;
   menuToggle.setAttribute('aria-expanded', 'false');
   if (returnFocus) menuToggle.focus();
 }
@@ -12,7 +13,11 @@ menuToggle.addEventListener('click', () => {
 });
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') closeMenu(true);
+  if (event.key === 'Escape') {
+    const fipecMenu = document.querySelector('.fipec-menu');
+    if (fipecMenu.open) { fipecMenu.open = false; fipecMenu.querySelector('summary').focus(); }
+    if (menuToggle.getAttribute('aria-expanded') === 'true') closeMenu(true);
+  }
 });
 document.addEventListener('click', event => {
   if (!event.target.closest('.site-header')) closeMenu();
@@ -47,10 +52,10 @@ const copyStatus = document.getElementById('copy-status');
 copyButton.addEventListener('click', async () => {
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText('(16) 3712-8900');
-    copyStatus.textContent = 'Telefone copiado.';
+    await navigator.clipboard.writeText('(16) 99130-7226');
+    copyStatus.textContent = 'WhatsApp copiado.';
   } catch {
-    copyStatus.textContent = 'Selecione e copie: (16) 3712-8900';
+    copyStatus.textContent = 'Selecione e copie: (16) 99130-7226';
   }
 });
 
